@@ -1,6 +1,7 @@
 'use client';
 
 import { ChatWindow } from './components/Chatbot/ChatWindow';
+import { Footer } from './components/Footer/Footer';
 import { Toaster } from 'sonner';
 import { useEffect } from 'react';
 import { useChatStore } from './lib/store/chat-store';
