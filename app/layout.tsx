@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
+import { KaizerChat } from "@/components/kaizer-chat";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({ 
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: "--font-inter",
 });
 
 export const metadata: Metadata = {
-  title: "Kaizer - AI Chatbot Assistant",
-  description: "Modern rule-based chatbot system built with Next.js, featuring intelligent conversation engine and real-time support.",
+  title: "Kaizer Chat - Professional AI Assistant",
+  description: "Sophisticated AI-powered assistant with modern design, intelligent conversation engine, and professional integrations.",
+  openGraph: {
+    title: "Kaizer Chat - Professional AI Assistant",
+    description: "Experience the next generation of AI assistance",
+    images: ["/kaizer-preview.png"],
+  },
 };
 
 export default function RootLayout({
@@ -23,13 +24,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full">
+    <html lang="en" className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased h-full w-full overflow-x-hidden`}
+        className={`${inter.variable} font-sans antialiased bg-background text-foreground`}
       >
-        <div className="min-h-full w-full">
-          {children}
-        </div>
+        {children}
+        <KaizerChat />
       </body>
     </html>
   );
