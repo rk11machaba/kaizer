@@ -7,7 +7,7 @@ import remarkGfm from 'remark-gfm';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import { Message } from '@/app/lib/types/chat.types';
-import { formatTimestamp, cn } from '@/app/lib/utils/helpers';
+import { formatTimestamp } from '@/app/lib/utils/helpers';
 import { Copy, Check } from 'lucide-react';
 import { useState } from 'react';
 import { copyToClipboard } from '@/app/lib/utils/helpers';
@@ -40,7 +40,7 @@ export function MessageList({ messages, isTyping }: MessageListProps) {
   };
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 space-y-4">
+    <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 sm:space-y-6">
       <AnimatePresence initial={false}>
         {messages.map((message, index) => (
           <motion.div
@@ -49,31 +49,28 @@ export function MessageList({ messages, isTyping }: MessageListProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className={cn(
-              'flex',
-              message.role === 'user' ? 'justify-end' : 'justify-start'
-            )}
+            className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
           >
             <div
-              className={cn(
-                'max-w-[80%] rounded-2xl px-4 py-3 relative group',
+              className={`group relative max-w-[85%] sm:max-w-[80%] rounded-2xl px-4 py-3 sm:px-6 sm:py-4 ${
                 message.role === 'user'
-                  ? 'bg-gradient-to-r from-indigo-500 to-purple-500 text-white'
-                  : 'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100'
-              )}
+                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white ml-auto shadow-lg'
+                  : 'bg-white/80 dark:bg-gray-800/80 text-gray-900 dark:text-gray-100 mr-auto border border-gray-200/50 dark:border-gray-700/50 backdrop-blur-sm shadow-sm'
+              }`}
             >
               {message.role === 'assistant' && (
                 <button
                   onClick={() => handleCopy(message.content, message.id)}
-                  className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 
-                           transition-opacity p-1.5 rounded-lg hover:bg-gray-200 
-                           dark:hover:bg-gray-700"
+                  className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 
+                           transition-opacity p-1.5 rounded-lg bg-white dark:bg-gray-800 
+                           border border-gray-200 dark:border-gray-600 shadow-sm
+                           hover:bg-gray-50 dark:hover:bg-gray-700"
                   aria-label="Copy message"
                 >
                   {copiedId === message.id ? (
                     <Check size={14} className="text-green-500" />
                   ) : (
-                    <Copy size={14} />
+                    <Copy size={14} className="text-gray-500" />
                   )}
                 </button>
               )}
@@ -105,12 +102,11 @@ export function MessageList({ messages, isTyping }: MessageListProps) {
                 </ReactMarkdown>
               </div>
               
-              <div className={cn(
-                'text-xs mt-2',
+              <div className={`text-xs mt-2 font-medium ${
                 message.role === 'user' 
                   ? 'text-white/70' 
                   : 'text-gray-500 dark:text-gray-400'
-              )}>
+              }`}>
                 {formatTimestamp(message.timestamp)}
               </div>
             </div>
@@ -122,17 +118,16 @@ export function MessageList({ messages, isTyping }: MessageListProps) {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
           className="flex justify-start"
         >
-          <div className="bg-gray-100 dark:bg-gray-800 rounded-2xl px-4 py-3">
-            <div className="flex space-x-2">
-              <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" 
-                   style={{ animationDelay: '0ms' }} />
-              <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" 
-                   style={{ animationDelay: '150ms' }} />
-              <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" 
-                   style={{ animationDelay: '300ms' }} />
+          <div className="bg-gray-100 dark:bg-gray-800 rounded-2xl px-4 py-3 border border-gray-200 dark:border-gray-700 flex items-center space-x-2">
+            <div className="flex space-x-1">
+              <div className="w-2 h-2 bg-gray-400 dark:bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+              <div className="w-2 h-2 bg-gray-400 dark:bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
+              <div className="w-2 h-2 bg-gray-400 dark:bg-gray-500 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
             </div>
+            <span className="text-sm text-gray-500 dark:text-gray-400">Kaizer is typing...</span>
           </div>
         </motion.div>
       )}

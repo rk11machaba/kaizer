@@ -39,25 +39,37 @@ export function Header() {
   };
 
   return (
-    <div className="flex items-center justify-between p-4 bg-gradient-to-r from-indigo-600 to-purple-600 
-                    dark:from-indigo-700 dark:to-purple-700 text-white rounded-t-2xl">
-      <div className="flex items-center space-x-3">
+    <div className="flex items-center justify-between p-6 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 
+                    text-white relative overflow-hidden rounded-t-3xl">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 bg-gradient-to-r from-white/10 to-transparent opacity-50" />
+      <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-white/10 to-transparent 
+                    rounded-full blur-2xl" />
+      
+      <div className="relative flex items-center space-x-4">
         <div className="relative">
-          <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
-            <span className="text-xl font-bold">K</span>
+          <div className="w-12 h-12 bg-gradient-to-br from-white/30 to-white/10 rounded-2xl 
+                        flex items-center justify-center backdrop-blur-sm border border-white/20
+                        animate-breathe">
+            <span className="text-xl font-bold text-white">K</span>
           </div>
-          <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-400 rounded-full border-2 border-white" />
+          <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-400 rounded-full 
+                        border-2 border-white animate-pulse" />
         </div>
         <div>
-          <h3 className="font-semibold">{chatbotConfig.botName}</h3>
-          <p className="text-xs opacity-90">Always here to help</p>
+          <h3 className="font-bold text-lg">{chatbotConfig.botName}</h3>
+          <p className="text-sm opacity-90 flex items-center gap-1">
+            <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+            Online & ready to help
+          </p>
         </div>
       </div>
       
-      <div className="flex items-center space-x-2">
+      <div className="relative flex items-center space-x-2">
         <button
           onClick={toggleTheme}
-          className="p-2 hover:bg-white/20 rounded-lg transition-colors"
+          className="p-2.5 hover:bg-white/20 rounded-xl transition-all duration-300 
+                   backdrop-blur-sm border border-white/10 hover:border-white/20 focus-ring"
           aria-label="Toggle theme"
         >
           {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
@@ -66,7 +78,8 @@ export function Header() {
         <div className="relative">
           <button
             onClick={() => setShowMenu(!showMenu)}
-            className="p-2 hover:bg-white/20 rounded-lg transition-colors"
+            className="p-2.5 hover:bg-white/20 rounded-xl transition-all duration-300 
+                     backdrop-blur-sm border border-white/10 hover:border-white/20 focus-ring"
             aria-label="More options"
           >
             <Download size={18} />
@@ -104,7 +117,8 @@ export function Header() {
         
         <button
           onClick={minimizeChat}
-          className="p-2 hover:bg-white/20 rounded-lg transition-colors"
+          className="p-2.5 hover:bg-white/20 rounded-xl transition-all duration-300 
+                   backdrop-blur-sm border border-white/10 hover:border-white/20 focus-ring"
           aria-label="Minimize chat"
         >
           <Minimize2 size={18} />
@@ -112,7 +126,8 @@ export function Header() {
         
         <button
           onClick={toggleChat}
-          className="p-2 hover:bg-white/20 rounded-lg transition-colors"
+          className="p-2.5 hover:bg-white/20 hover:bg-red-500/20 rounded-xl transition-all duration-300 
+                   backdrop-blur-sm border border-white/10 hover:border-red-400/30 focus-ring"
           aria-label="Close chat"
         >
           <X size={18} />
