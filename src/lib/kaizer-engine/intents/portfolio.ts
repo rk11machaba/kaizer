@@ -38,12 +38,12 @@ export const portfolioIntent: Intent = {
         {
           type: 'link',
           label: 'View Full Portfolio',
-          value: 'https://machabakaizer.vercel.app/projects'
+          value: 'https://machabakaizer.vercel.app/'
         },
         {
           type: 'link',
           label: 'GitHub',
-          value: 'https://github.com/yourusername'
+          value: 'https://github.com/rk11machaba'
         }
       ]
     };

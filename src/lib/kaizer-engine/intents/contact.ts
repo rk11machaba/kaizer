@@ -13,33 +13,33 @@ export const contactIntent: Intent = {
     return {
       message: `I'd love to connect with you! Here are the best ways to reach me:
 
-📧 **Email:** contact@machabakaizer.com
-💼 **LinkedIn:** linkedin.com/in/machabakaizer
-🐦 **Twitter:** @machabakaizer
-📅 **Schedule a Call:** Use the calendar link below
+📧 **Email:** machabarotshidzwakaizer@gmail.com
+💼 **Portfolio:** https://machabakaizer.vercel.app/
+🐙 **GitHub:** https://github.com/rk11machaba
+📅 **Let's Connect:** I'm always open to collaboration!
 
 I typically respond within 24 hours. For urgent matters, email is best. Looking forward to hearing from you!`,
       quickReplies: [
         'Send an email',
-        'Schedule a meeting',
-        'View resume',
-        'Connect on LinkedIn'
+        'View portfolio',
+        'Check GitHub',
+        'Technical discussion'
       ],
       actions: [
         {
           type: 'email',
           label: 'Send Email',
-          value: 'contact@machabakaizer.com'
+          value: 'machabarotshidzwakaizer@gmail.com'
         },
         {
           type: 'link',
-          label: 'Schedule Meeting',
-          value: 'https://calendly.com/machabakaizer'
+          label: 'View Portfolio',
+          value: 'https://machabakaizer.vercel.app/'
         },
         {
-          type: 'download',
-          label: 'Download Resume',
-          value: '/resume.pdf'
+          type: 'link',
+          label: 'GitHub Profile',
+          value: 'https://github.com/rk11machaba'
         }
       ]
     };

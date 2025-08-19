@@ -6,57 +6,129 @@ import { Bot, Zap, Brain, Shield, Code, Sparkles } from 'lucide-react'
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background">
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-600/5 via-transparent to-cyan-600/5" />
+    <div style={{ minHeight: '100vh', background: 'var(--background)', color: 'var(--foreground)' }}>
+      <div style={{ 
+        position: 'absolute', 
+        inset: 0, 
+        background: 'linear-gradient(to bottom right, rgba(14, 165, 233, 0.05), transparent, rgba(6, 182, 212, 0.05))' 
+      }} />
       
-      <section className="relative px-6 py-24 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-7xl">
+      <section style={{ position: 'relative', padding: '6rem 1.5rem', textAlign: 'center' }}>
+        <div style={{ margin: '0 auto', maxWidth: '80rem' }}>
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center"
           >
-            <div className="inline-flex items-center justify-center w-20 h-20 mb-8 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-600 shadow-2xl shadow-blue-500/25">
-              <Bot className="w-12 h-12 text-white" />
+            <div style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '5rem',
+              height: '5rem',
+              marginBottom: '2rem',
+              borderRadius: '1rem',
+              background: 'linear-gradient(to right, var(--primary), var(--accent))',
+              boxShadow: '0 20px 25px -5px rgba(14, 165, 233, 0.25)'
+            }}>
+              <Bot style={{ width: '3rem', height: '3rem', color: 'white' }} />
             </div>
             
-            <h1 className="text-6xl sm:text-7xl lg:text-8xl font-bold mb-8">
-              <span className="text-gradient">Kaizer</span>
+            <h1 style={{ 
+              fontSize: 'clamp(3rem, 8vw, 6rem)', 
+              fontWeight: 'bold', 
+              marginBottom: '2rem',
+              background: 'linear-gradient(to right, var(--primary), var(--accent))',
+              WebkitBackgroundClip: 'text',
+              backgroundClip: 'text',
+              WebkitTextFillColor: 'transparent'
+            }}>
+              Kaizer
             </h1>
             
-            <p className="text-xl sm:text-2xl text-muted-foreground mb-12 max-w-3xl mx-auto">
+            <p style={{ 
+              fontSize: 'clamp(1.25rem, 3vw, 2rem)', 
+              color: 'var(--muted-foreground)', 
+              marginBottom: '3rem', 
+              maxWidth: '48rem', 
+              margin: '0 auto 3rem' 
+            }}>
               Professional AI Assistant powered by advanced NLP, ready to help with technical questions, project discussions, and more.
             </p>
             
-            <div className="flex flex-wrap justify-center gap-4 mb-16">
+            <div style={{ 
+              display: 'flex', 
+              flexWrap: 'wrap', 
+              justifyContent: 'center', 
+              gap: '1rem', 
+              marginBottom: '4rem' 
+            }}>
               <motion.div 
                 whileHover={{ scale: 1.05 }}
-                className="glass px-6 py-3 rounded-full flex items-center gap-2"
+                className="glass"
+                style={{ 
+                  padding: '0.75rem 1.5rem', 
+                  borderRadius: '9999px', 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  gap: '0.5rem' 
+                }}
               >
-                <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                <span className="text-sm font-medium">Online Now</span>
+                <div style={{ 
+                  width: '0.5rem', 
+                  height: '0.5rem', 
+                  backgroundColor: '#10b981', 
+                  borderRadius: '50%', 
+                  animation: 'pulse 2s infinite' 
+                }} />
+                <span style={{ fontSize: '0.875rem', fontWeight: '500' }}>Online Now</span>
               </motion.div>
+              
               <motion.div 
                 whileHover={{ scale: 1.05 }}
-                className="glass px-6 py-3 rounded-full flex items-center gap-2"
+                className="glass"
+                style={{ 
+                  padding: '0.75rem 1.5rem', 
+                  borderRadius: '9999px', 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  gap: '0.5rem' 
+                }}
               >
-                <Zap className="w-4 h-4 text-blue-500" />
-                <span className="text-sm font-medium">Instant Response</span>
+                <Zap style={{ width: '1rem', height: '1rem', color: 'var(--primary)' }} />
+                <span style={{ fontSize: '0.875rem', fontWeight: '500' }}>Instant Response</span>
               </motion.div>
+              
               <motion.div 
                 whileHover={{ scale: 1.05 }}
-                className="glass px-6 py-3 rounded-full flex items-center gap-2"
+                className="glass"
+                style={{ 
+                  padding: '0.75rem 1.5rem', 
+                  borderRadius: '9999px', 
+                  display: 'flex', 
+                  alignItems: 'center', 
+                  gap: '0.5rem' 
+                }}
               >
-                <Brain className="w-4 h-4 text-purple-500" />
-                <span className="text-sm font-medium">AI Powered</span>
+                <Brain style={{ width: '1rem', height: '1rem', color: '#8b5cf6' }} />
+                <span style={{ fontSize: '0.875rem', fontWeight: '500' }}>AI Powered</span>
               </motion.div>
             </div>
 
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="glow-hover bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-8 py-4 rounded-xl font-semibold text-lg shadow-lg shadow-blue-500/25"
+              style={{
+                background: 'linear-gradient(to right, var(--primary), var(--accent))',
+                color: 'white',
+                padding: '1rem 2rem',
+                borderRadius: 'var(--radius)',
+                fontWeight: '600',
+                fontSize: '1.125rem',
+                border: 'none',
+                cursor: 'pointer',
+                boxShadow: '0 10px 15px -3px rgba(14, 165, 233, 0.25)'
+              }}
             >
               Click the chat button to start →
             </motion.button>
@@ -64,60 +136,77 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="relative py-24 px-6 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-7xl">
+      <section style={{ position: 'relative', padding: '6rem 1.5rem' }}>
+        <div style={{ margin: '0 auto', maxWidth: '80rem' }}>
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            style={{ textAlign: 'center', marginBottom: '4rem' }}
           >
-            <h2 className="text-4xl sm:text-5xl font-bold mb-6">
-              <span className="text-gradient">Professional Features</span>
+            <h2 style={{ 
+              fontSize: 'clamp(2rem, 5vw, 3rem)', 
+              fontWeight: 'bold', 
+              marginBottom: '1.5rem',
+              background: 'linear-gradient(to right, var(--primary), var(--accent))',
+              WebkitBackgroundClip: 'text',
+              backgroundClip: 'text',
+              WebkitTextFillColor: 'transparent'
+            }}>
+              Professional Features
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p style={{ 
+              fontSize: '1.125rem', 
+              color: 'var(--muted-foreground)', 
+              maxWidth: '32rem', 
+              margin: '0 auto' 
+            }}>
               Experience cutting-edge AI assistance with enterprise-grade capabilities
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div style={{ 
+            display: 'grid', 
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', 
+            gap: '2rem' 
+          }}>
             {[
               {
-                icon: <Code className="w-8 h-8" />,
+                icon: <Code style={{ width: '2rem', height: '2rem' }} />,
                 title: "Technical Expertise",
                 description: "Deep knowledge of React, Next.js, TypeScript, and modern web technologies",
-                gradient: "from-blue-600 to-cyan-600"
+                gradient: "linear-gradient(to right, var(--primary), var(--accent))"
               },
               {
-                icon: <Brain className="w-8 h-8" />,
+                icon: <Brain style={{ width: '2rem', height: '2rem' }} />,
                 title: "Context Awareness",
                 description: "Understands conversation context to provide relevant and accurate responses",
-                gradient: "from-purple-600 to-pink-600"
+                gradient: "linear-gradient(to right, #8b5cf6, #ec4899)"
               },
               {
-                icon: <Shield className="w-8 h-8" />,
+                icon: <Shield style={{ width: '2rem', height: '2rem' }} />,
                 title: "Secure & Private",
                 description: "Your conversations are private and secure with enterprise-grade protection",
-                gradient: "from-green-600 to-teal-600"
+                gradient: "linear-gradient(to right, #10b981, #14b8a6)"
               },
               {
-                icon: <Zap className="w-8 h-8" />,
+                icon: <Zap style={{ width: '2rem', height: '2rem' }} />,
                 title: "Lightning Fast",
                 description: "Optimized for instant responses with zero latency",
-                gradient: "from-yellow-600 to-orange-600"
+                gradient: "linear-gradient(to right, #f59e0b, #f97316)"
               },
               {
-                icon: <Sparkles className="w-8 h-8" />,
+                icon: <Sparkles style={{ width: '2rem', height: '2rem' }} />,
                 title: "Smart Actions",
                 description: "Quick actions, file downloads, and direct integrations",
-                gradient: "from-pink-600 to-rose-600"
+                gradient: "linear-gradient(to right, #ec4899, #f43f5e)"
               },
               {
-                icon: <Bot className="w-8 h-8" />,
+                icon: <Bot style={{ width: '2rem', height: '2rem' }} />,
                 title: "Always Learning",
                 description: "Continuously improving to provide better assistance",
-                gradient: "from-indigo-600 to-blue-600"
+                gradient: "linear-gradient(to right, #6366f1, #3b82f6)"
               }
             ].map((feature, index) => (
               <motion.div
@@ -127,67 +216,115 @@ export default function Home() {
                 transition={{ duration: 0.4, delay: index * 0.1 }}
                 viewport={{ once: true }}
                 whileHover={{ y: -5 }}
-                className="glass glass-hover p-8 rounded-2xl group"
+                className="glass glass-hover"
+                style={{ padding: '2rem', borderRadius: 'var(--radius)' }}
               >
-                <div className={`w-16 h-16 rounded-xl bg-gradient-to-r ${feature.gradient} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                <div style={{
+                  width: '4rem',
+                  height: '4rem',
+                  borderRadius: 'var(--radius)',
+                  background: feature.gradient,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginBottom: '1.5rem',
+                  color: 'white',
+                  transition: 'transform 0.3s ease'
+                }}>
                   {feature.icon}
                 </div>
-                <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
-                <p className="text-muted-foreground">{feature.description}</p>
+                <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', marginBottom: '0.75rem' }}>
+                  {feature.title}
+                </h3>
+                <p style={{ color: 'var(--muted-foreground)' }}>{feature.description}</p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="relative py-24 px-6 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-4xl text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="glass gradient-border p-12 rounded-3xl"
-          >
-            <h2 className="text-3xl sm:text-4xl font-bold mb-6">
-              Ready to Experience the Future?
-            </h2>
-            <p className="text-lg text-muted-foreground mb-8">
-              Start a conversation with Kaizer and discover how AI can transform your workflow
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-8 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold shadow-lg shadow-blue-500/25"
+      <footer style={{ 
+        position: 'relative', 
+        padding: '3rem 1.5rem', 
+        borderTop: '1px solid var(--border)' 
+      }}>
+        <div style={{ margin: '0 auto', maxWidth: '80rem' }}>
+          <div style={{ 
+            display: 'flex', 
+            flexDirection: 'column', 
+            alignItems: 'center', 
+            gap: '2rem' 
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div style={{
+                width: '2.5rem',
+                height: '2.5rem',
+                borderRadius: 'var(--radius)',
+                background: 'linear-gradient(to right, var(--primary), var(--accent))',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center'
+              }}>
+                <Bot style={{ width: '1.5rem', height: '1.5rem', color: 'white' }} />
+              </div>
+              <span style={{ fontWeight: '600', fontSize: '1.125rem' }}>Kaizer Chat</span>
+            </div>
+            
+            <div style={{ 
+              display: 'flex', 
+              flexWrap: 'wrap', 
+              justifyContent: 'center', 
+              gap: '2rem',
+              textAlign: 'center' 
+            }}>
+              <a 
+                href="mailto:machabarotshidzwakaizer@gmail.com"
+                style={{ 
+                  color: 'var(--muted-foreground)', 
+                  textDecoration: 'none',
+                  fontSize: '0.875rem',
+                  transition: 'color 0.2s ease'
+                }}
+                onMouseOver={(e) => e.target.style.color = 'var(--primary)'}
+                onMouseOut={(e) => e.target.style.color = 'var(--muted-foreground)'}
               >
-                Open Chat
-              </motion.button>
-              <motion.a
-                href="https://github.com/yourusername/kaizer"
+                📧 machabarotshidzwakaizer@gmail.com
+              </a>
+              
+              <a 
+                href="https://machabakaizer.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-8 py-3 rounded-xl glass glass-hover font-semibold"
+                style={{ 
+                  color: 'var(--muted-foreground)', 
+                  textDecoration: 'none',
+                  fontSize: '0.875rem',
+                  transition: 'color 0.2s ease'
+                }}
+                onMouseOver={(e) => e.target.style.color = 'var(--primary)'}
+                onMouseOut={(e) => e.target.style.color = 'var(--muted-foreground)'}
               >
-                View on GitHub
-              </motion.a>
+                💼 Portfolio
+              </a>
+              
+              <a 
+                href="https://github.com/rk11machaba"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ 
+                  color: 'var(--muted-foreground)', 
+                  textDecoration: 'none',
+                  fontSize: '0.875rem',
+                  transition: 'color 0.2s ease'
+                }}
+                onMouseOver={(e) => e.target.style.color = 'var(--primary)'}
+                onMouseOut={(e) => e.target.style.color = 'var(--muted-foreground)'}
+              >
+                🐙 GitHub
+              </a>
             </div>
-          </motion.div>
-        </div>
-      </section>
-
-      <footer className="relative py-12 px-6 border-t border-zinc-800/50">
-        <div className="mx-auto max-w-7xl">
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 flex items-center justify-center">
-                <Bot className="w-6 h-6 text-white" />
-              </div>
-              <span className="font-semibold text-lg">Kaizer</span>
-            </div>
-            <p className="text-sm text-muted-foreground">
+            
+            <p style={{ fontSize: '0.875rem', color: 'var(--muted-foreground)' }}>
               © 2024 Kaizer Chat. Built with Next.js & TypeScript.
             </p>
           </div>
