@@ -1,5 +1,7 @@
 # Kaizer Chat - Professional AI Assistant
 
+🚀 **[Live Demo: kaizerchatbot.vercel.app](https://kaizerchatbot.vercel.app)**
+
 A sophisticated chatbot system built with Next.js 14, TypeScript, and Framer Motion, featuring a professional dark-themed design with glass morphism effects.
 
 ## Features
@@ -20,6 +22,12 @@ A sophisticated chatbot system built with Next.js 14, TypeScript, and Framer Mot
 - **Animations:** Framer Motion
 - **UI Components:** Radix UI primitives
 - **Icons:** Lucide React
+
+## Live Demo
+
+🌐 **Visit: [kaizerchatbot.vercel.app](https://kaizerchatbot.vercel.app)**
+
+Experience Kaizer Chat live! Click the blue chat button in the bottom-right corner to start a conversation.
 
 ## Getting Started
 
@@ -57,6 +65,36 @@ src/
 - **ChatInterface:** Full chat window with messages and input
 - **IntentProcessor:** Core NLP engine for understanding user input
 - **MessageBubble:** Individual message components with actions
+
+## Features Overview
+
+### 🤖 Smart Conversations
+- **Greetings & Small Talk** - Natural conversation starter
+- **Technical Discussions** - React, Next.js, TypeScript, and web development
+- **Portfolio Showcase** - Information about projects and experience
+- **Contact Integration** - Direct links to email, GitHub, and portfolio
+- **Context Awareness** - Maintains conversation flow
+
+### 🎨 Professional UI/UX
+- **Glass Morphism Design** - Modern backdrop blur effects
+- **Dark Theme** - Professional color scheme with blue/cyan accents
+- **Responsive Layout** - Works perfectly on desktop and mobile
+- **Smooth Animations** - Framer Motion powered transitions
+- **Interactive Elements** - Hover effects and micro-interactions
+
+### 🔧 Technical Features
+- **TypeScript** - Full type safety and IntelliSense
+- **Next.js 14** - Latest App Router and React Server Components
+- **Tailwind CSS v4** - Modern utility-first styling
+- **Intent Processing** - Rule-based NLP for accurate responses
+- **Deployment Ready** - Optimized for Vercel deployment
+
+## Contact & Links
+
+- 📧 **Email:** machabarotshidzwakaizer@gmail.com
+- 💼 **Portfolio:** [machabakaizer.vercel.app](https://machabakaizer.vercel.app/)
+- 🐙 **GitHub:** [rk11machaba](https://github.com/rk11machaba)
+- 🚀 **Live Demo:** [kaizerchatbot.vercel.app](https://kaizerchatbot.vercel.app)
 
 ## Customization
 
