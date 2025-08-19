@@ -285,8 +285,8 @@ export default function Home() {
                   fontSize: '0.875rem',
                   transition: 'color 0.2s ease'
                 }}
-                onMouseOver={(e) => e.target.style.color = 'var(--primary)'}
-                onMouseOut={(e) => e.target.style.color = 'var(--muted-foreground)'}
+                onMouseOver={(e) => (e.target as HTMLElement).style.color = 'var(--primary)'}
+                onMouseOut={(e) => (e.target as HTMLElement).style.color = 'var(--muted-foreground)'}
               >
                 📧 machabarotshidzwakaizer@gmail.com
               </a>
@@ -301,8 +301,8 @@ export default function Home() {
                   fontSize: '0.875rem',
                   transition: 'color 0.2s ease'
                 }}
-                onMouseOver={(e) => e.target.style.color = 'var(--primary)'}
-                onMouseOut={(e) => e.target.style.color = 'var(--muted-foreground)'}
+                onMouseOver={(e) => (e.target as HTMLElement).style.color = 'var(--primary)'}
+                onMouseOut={(e) => (e.target as HTMLElement).style.color = 'var(--muted-foreground)'}
               >
                 💼 Portfolio
               </a>
@@ -317,8 +317,8 @@ export default function Home() {
                   fontSize: '0.875rem',
                   transition: 'color 0.2s ease'
                 }}
-                onMouseOver={(e) => e.target.style.color = 'var(--primary)'}
-                onMouseOut={(e) => e.target.style.color = 'var(--muted-foreground)'}
+                onMouseOver={(e) => (e.target as HTMLElement).style.color = 'var(--primary)'}
+                onMouseOut={(e) => (e.target as HTMLElement).style.color = 'var(--muted-foreground)'}
               >
                 🐙 GitHub
               </a>
